@@ -1,6 +1,6 @@
 # Hi, I'm Tyler Clark 👋
 
-**Solutions & Software Engineer | I build rule-based systems with automations, bots & AI agents on top | APIs · MCP | Python · TypeScript · Next.js · Postgres · Claude | 10 Yrs Sales Leadership**
+**Solutions Engineer | Software Engineer | I turn business problems into working software: AI agents, automations & integrations | Claude Code, MCP | 10 yrs in sales + enterprise SaaS**
 
 [Projects](#ai-agents-and-workflows) · [Where to look in the code](#for-engineers-where-to-look-in-the-code) · [Roles](#roles-im-built-for) · [How I work](#how-i-work) · [Skills](#skills)
 
@@ -13,7 +13,7 @@ I ship everything with [Claude Code](https://claude.com/claude-code) as my daily
 | At a glance | |
 |---|---|
 | **Shipped** | 5 public AI projects: a multi-agent system I run in production every day ([Atlas](https://github.com/saltylvn/atlas)), two apps my household uses daily, and 3 live demos you can try without signing up |
-| **Engineering volume** | 400+ merged pull requests and 2,600+ automated tests across my projects, with CI on every change. Atlas alone: 200+ merged pull requests and 1,630 tests |
+| **Engineering volume** | 500+ merged pull requests and 3,100+ automated tests across my projects, with CI on every change. Atlas alone: 270+ merged pull requests and 2,050 tests |
 | **AI in production** | Multi-agent orchestration (supervisor and specialists, a critic loop), evals that gate CI, run tracing, held-out test sets, fact guards, prompt-injection defense, model racing and fallbacks |
 | **Integrations built** | HubSpot (OAuth 2.0), Slack (bot and signed approvals), Gmail, Google Calendar and Google OAuth, Notion, GitHub, Figma, Gemini, Claude, OpenAI, RDAP, RSS, n8n, signed webhooks, REST APIs, and MCP servers in my daily workflow |
 | **Data and security** | Postgres row-level security tested against a real database, least-privilege database roles, nonce CSP, SSRF-safe fetching, audit logs |
@@ -42,7 +42,8 @@ I ship everything with [Claude Code](https://claude.com/claude-code) as my daily
 |---|---|
 | An orchestrator that runs specialist agents under one deadline and traces every step | [atlas/lib/agents/chiefOfStaff.ts](https://github.com/saltylvn/atlas/blob/main/lib/agents/chiefOfStaff.ts) |
 | RAG: full-text and pgvector rankings fused, a similarity floor, and citations checked against what was retrieved | [atlas/lib/domain/retrieval.ts](https://github.com/saltylvn/atlas/blob/main/lib/domain/retrieval.ts) |
-| Eval suites that fail CI when an agent drops below its bar (11 suites, 485 labeled cases) | [atlas/lib/evals](https://github.com/saltylvn/atlas/tree/main/lib/evals) |
+| Eval suites that fail CI when an agent drops below its bar (13 suites, 806 labeled cases) | [atlas/lib/evals](https://github.com/saltylvn/atlas/tree/main/lib/evals) |
+| A data pipeline that merges duplicate job postings, tags each one and counts its own data quality on every run | [atlas/lib/domain/techMarket.ts](https://github.com/saltylvn/atlas/blob/main/lib/domain/techMarket.ts) |
 | Logs that no database role can rewrite, enforced by triggers | [atlas/supabase/migrations/…_append_only_logs.sql](https://github.com/saltylvn/atlas/blob/main/supabase/migrations/20261118071622_append_only_logs.sql) |
 | Agent design: one pure, tested function that runs 11 checks | [benchmark-ai/src/agents/coordinator.ts](https://github.com/saltylvn/benchmark-ai/blob/main/src/agents/coordinator.ts) |
 | Supervisor, specialists and a Critic that rejects and retries plans | [benchmark-ai/src/orchestrator/supervisor.ts](https://github.com/saltylvn/benchmark-ai/blob/main/src/orchestrator/supervisor.ts) |
@@ -63,18 +64,26 @@ I ship everything with [Claude Code](https://claude.com/claude-code) as my daily
 
 ## AI agents and workflows
 
-### [Atlas](https://github.com/saltylvn/atlas)
+### [Atlas 2.0](https://github.com/saltylvn/atlas)
 
-**My daily and career optimization system: rules first, with workflows, bots and AI agents on top.** Two desks. The Daily desk briefs me twice a day, sorts my inbox, plans my week, syncs Google Calendar, tracks renewals and condenses the news. The Career desk tracks live labor-market data, targets roles, maps my skill gaps to proof projects and logs every application from email. A Chief of Staff orchestrates 8 workflows and 10 bots, each with one job and a written list of what it must never do, and a QA agent reviews the whole system once a week. Nothing leaves without me: drafts open in my own Mail or Messages app and I tap Send.
+**My personal chief of staff: a production multi-agent AI system that organizes my week, navigates my career and sharpens my builds.** Rules first, with workflows, bots and AI agents on top. Three desks:
+
+- **Daily desk** keeps me organized and saves me time, with insight into optimizing my week ahead: two AI briefs a day, calendar, week plan, people, inbox and news.
+- **Career desk** is my career navigation system. It helps me level up and grow the value I deliver to a company, team or client: the tech job market (demand, pay, skills), a Career Map, my fit and gaps, and a daily AI mentor.
+- **Build desk** is my optimization assistant for better builds: a system design worksheet, architecture patterns and a build cycle with a checklist per stage.
+
+A Chief of Staff orchestrates the workflows and bots, each with one job and a written list of what it must never do, and a QA agent reviews the whole system once a week. Nothing leaves without me: drafts open in my own Mail or Messages app and I tap Send.
+
+- **A market data pipeline:** a Scout reads public job feeds, APIs and company careers boards. Duplicates are merged and each posting is tagged by role, level, location, pay and skills. Daily snapshots show where the market is going, and every number is arithmetic over stored postings, never a model's guess.
 
 - **5 AI agents** that pick their own next tool in a loop, inside step and call budgets: a **Researcher** (company research with cited sources), a **Tailor** (maps each must-have to proof from my resume), a **Coach** (interview prep with true stories), a **Planner** (three moves for my week, which I approve) and a **Nudger** (application follow-ups). Every tool is read-only, and each agent finishes only after a rules check and a separate AI judge. A night shift runs the Researcher, Tailor and Nudger while I sleep.
-- **My own MCP server:** Claude connects over OAuth 2.1 with PKCE and gets 11 read-only tools (apply queue, funnel, market, interview prep, a spoken practice interview, my GitHub projects, search over my resumes and more), so I can work with Atlas from any Claude app, by voice. Every call is audited and rate-limited.
+- **My own MCP server:** Claude connects over OAuth 2.1 with PKCE and gets 12 read-only tools (apply queue, funnel, market, interview prep, a spoken practice interview, my GitHub projects, search over my resumes and more), so I can work with Atlas from any Claude app, by voice. Every call is audited and rate-limited.
 
 It runs in production for one owner behind two-factor sign-in, so there is no public demo. Clone the repo and `npm run dev` starts a demo with fictional data and no keys. Estimated time saved: about 10 hours a week.
 
 <table>
   <tr>
-    <td width="50%"><a href="https://github.com/saltylvn/atlas#readme"><img src="https://github.com/saltylvn/atlas/raw/main/docs/showcase/atlas-system-map.png" alt="Atlas system map: one orchestrator, a Daily desk and a Career desk, five AI agents, the data pipeline, the MCP server and the QA bot, with a sample run trace and the system's counts"></a><br><sub><b>System map:</b> one orchestrator, two desks, five AI agents</sub></td>
+    <td width="50%"><a href="https://github.com/saltylvn/atlas#readme"><img src="assets/atlas-2-project.png" alt="Atlas 2.0: three desks (Daily, Career, Build), the market data pipeline from raw job postings to fit and gaps, the MCP server with its 12 read-only tools, and how it is built"></a><br><sub><b>Atlas 2.0:</b> three desks, the market data pipeline and the MCP server</sub></td>
     <td width="50%"><a href="https://github.com/saltylvn/atlas#readme"><img src="https://github.com/saltylvn/atlas/raw/main/docs/showcase/atlas-2-technical.png" alt="Atlas 2.0 build notes: the rule for what counts as an agent, the 118-line agent loop, the typed state, the number check, the module boundaries, and what broke with each fix"></a><br><sub><b>Build notes:</b> the agent loop, typed state, and what broke</sub></td>
   </tr>
   <tr>
@@ -90,7 +99,7 @@ flowchart LR
   cos --> sp["Workflows and bots<br/>one job each"]
   sp --> ag["5 AI agents<br/>tool loop + judge"]
   ag --> q
-  claude["Claude (any app)"] -- "MCP, OAuth 2.1" --> mcp["11 read-only tools"]
+  claude["Claude (any app)"] -- "MCP, OAuth 2.1" --> mcp["12 read-only tools"]
   mcp -.-> kb
   sp --> q["Approval queue"]
   q --> you(("I approve"))
@@ -101,10 +110,10 @@ flowchart LR
 ```
 
 - **Orchestration:** a supervisor (hierarchical) pattern where specialists never call each other. A laptop Mission Control shows each agent's status, errors and cost, with Run Now, Pause and a live map of the orchestration as agents work. A rules-only QA agent reads the same activity log and reviews the whole system once a week.
-- **Evals and observability:** 11 eval suites with 485 labeled cases, one for each agent plus retrieval, and CI fails the build if a suite drops below its bar. Every run leaves a step-by-step trace, and every action lands in an audit trail that database triggers keep append-only for every role.
+- **Evals and observability:** 13 eval suites with 806 labeled cases, covering each agent plus retrieval, and CI fails the build if a suite drops below its bar. Every run leaves a step-by-step trace, and every action lands in an audit trail that database triggers keep append-only for every role.
 - **RAG:** Ask Atlas answers questions from my own data with hybrid search (Postgres full-text plus pgvector embeddings, fused) and a similarity floor set from a live eval. The model writes only from the retrieved passages, and its citations are checked against what was retrieved.
 - **Integrations and safety:** connectors for Gmail, Google Calendar and iCal, Notion, GitHub, Figma, RSS and news feeds, web push and Siri capture. Outbound requests go through one SSRF-safe fetch layer with an allowlist, and a token never follows a redirect to another origin. Stored tokens are sealed with AES-256-GCM. An outbound kill switch, Zod validation at every boundary, and Google sign-in with MFA. Mapped to NIST CSF 2.0, with a threat model and two written security reviews.
-- **Data and quality:** 44 tables, all with row-level security, 48 versioned migrations and 1,630 tests. Built over 200+ merged pull requests in a private repo; the public repo is a clean-history copy, refreshed on 25 November 2026, with the AI agents and the MCP server included.
+- **Data and quality:** Row-level security on every table, 56 versioned migrations and 2,050 tests. Built over 270+ merged pull requests in a private repo; the public repo is a clean-history copy, refreshed on 1 December 2026, with the AI agents and the MCP server included.
 
 `Next.js 16` `React 19` `TypeScript` `Supabase (Postgres, Auth, RLS)` `pgvector` `Claude (Anthropic SDK)` `Gemini` `Zod` `imapflow` `web-push` `Vercel cron` `Vitest` `GitHub Actions`
 

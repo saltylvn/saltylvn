@@ -215,6 +215,10 @@ flowchart LR
 - **Scope with numbers.** Start from a vague business problem, agree what success looks like (hours saved, steps removed, cost per run), then build to that.
 - **Rules live where they can't be bypassed.** Row-level security, triggers and single-purpose database roles, tested against a real Postgres.
 - **Ship small and documented.** A branch and pull request per change, CI that blocks merging, preview deploys, decision records, and a living spec (`CLAUDE.md`) updated in the same pull request as the code.
+- **Plan, design, build, test, ship, review.** Every change moves through the same cycle and leaves an artifact at each stage: a plan, a design note, tests, a pull request template filled in, and a review at the end of each phase. My current build, [Scope](https://github.com/saltylvn/scope) (in progress), shows the cycle from the planning stage on.
+- **Foresight is a habit.** Each pull request records the future problem it heads off, the room it leaves for later, the risks it moves, and what comes next.
+- **Build a strong foundation, not one size fits all.** I plan plug-in points early so a system fits each client's tools: in Scope, a connector registry, a tool registry for agents, MCP servers plugged in as clients, and a contract test suite every connector must pass. Whatever plugs in, writes still need a person's approval.
+- **Design to the budget.** Cost limits are written down before the build and checked in CI, so an expensive resource fails the build instead of showing up on a bill.
 
 ---
 
